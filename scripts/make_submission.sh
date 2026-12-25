@@ -34,10 +34,11 @@
 
 set -euo pipefail
 
-ARCHIVE="Togo-Defi2-EconomieNumerique.zip"
+ARCHIVE="presentation/Togo-Defi2-EconomieNumerique.zip"
 TAILLE_MAX_OCTETS=$((8 * 1024 * 1024))
 cd "$(dirname "$0")/.."
 
+mkdir -p "$(dirname "$ARCHIVE")"
 rm -f "$ARCHIVE"
 
 # 1. Code, tables et documents — sans les figures PNG, ajoutées compressées à l'étape 2.

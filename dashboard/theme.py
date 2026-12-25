@@ -35,6 +35,17 @@ h1, h2, h3 { font-family: 'Fraunces', Georgia, serif !important; font-weight: 60
    largeur doit rester fluide (100 %), comme au défi 1, avec seulement un espacement latéral fixe. */
 [data-testid="stMainBlockContainer"] { padding-top: 0.6rem; padding-bottom: 2rem; padding-left: 1.5rem !important;
   padding-right: 1.5rem !important; max-width: 100% !important; }
+/* En-tête de Streamlit : transparent, superposé à notre barre du haut (même solution que le tableau de bord
+   AdministrationTerritorialMobilite-defi2). Opaque, il masquait le haut de la barre dès que Streamlit Cloud y place ses
+   boutons (Fork, GitHub, Share). Seuls ses boutons captent les clics, pas sa surface vide. */
+[data-testid="stHeader"] { background: transparent !important; }
+[data-testid="stHeader"], [data-testid="stHeader"] * { pointer-events: none !important; }
+[data-testid="stHeader"] :is(button, a), [data-testid="stHeader"] :is(button, a) * { pointer-events: auto !important; }
+/* Boutons de la plateforme présents : la barre descend sous l'en-tête, à toutes les largeurs. Leur réserver une marge à
+   droite de la barre, comme dans l'autre projet, écraserait FR, EN et le logo. */
+body:has([data-testid="stHeader"] [data-testid="stToolbarActions"] button) [data-testid="stMainBlockContainer"] { padding-top: 3.75rem; }
+/* Barre latérale repliée : le logo et le bouton qui la rouvre occupent le coin haut gauche ; la barre du haut descend */
+body:has([data-testid="stExpandSidebarButton"]) [data-testid="stMainBlockContainer"] { padding-top: 3.75rem; }
 [data-testid="stSidebar"] [data-testid="stSidebarNavLink"] span { font-size: 0.93rem; }
 [data-testid="stSidebarHeader"] img { height: 2.6rem !important; max-width: 100% !important; }
 [data-testid="stSidebar"] [data-testid="stNavSectionHeader"] { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.72rem; color: #9fb2c6; }
