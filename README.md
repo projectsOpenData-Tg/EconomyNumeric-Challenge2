@@ -1,16 +1,14 @@
-# Togo Digital & Financial Inclusion — Data Challenge, Économie numérique, Défi 2
+# Togo Digital & Financial Inclusion — Data Challenge, Digital Economy, Challenge 2
 
-Le mobile s'est imposé au Togo, mais moins de 4 personnes sur 10 utilisent Internet et les agences financières restent
-concentrées dans les villes. Ce projet mesure l'adoption du numérique et le rôle du mobile money dans l'inclusion financière,
-territoire par territoire, et en tire des recommandations chiffrées pour les territoires les moins bien servis.
+Mobile phones are now everywhere in Togo, but fewer than 4 people in 10 use the Internet, and financial branches remain
+concentrated in the cities. This project measures digital adoption and the role of mobile money in financial inclusion,
+territory by territory, and turns the findings into quantified recommendations for the least-served territories.
 
-Le livrable principal est un **tableau de bord Streamlit bilingue (français, anglais)** de 11 pages, construit sur des tables
-déjà calculées : il restitue les analyses, il ne recalcule rien (seule exception : les poids du score de priorité, que le
-lecteur peut déplacer, avec la même formule que le document de priorisation).
+The main deliverable is an 11-page **bilingual Streamlit dashboard (French, English)** built on precomputed tables: it
+presents the analyses and recalculates nothing. The only exception is the weights of the priority score, which readers can
+adjust; the formula is the same as in the prioritization document.
 
-
-Project accessible:
-
+Live project:
 
 ```properties
 URL='https://togo-econum-finance-defi2-5d98fee2ba7c.herokuapp.com'
@@ -18,84 +16,89 @@ URL='https://togo-econum-finance-defi2-5d98fee2ba7c.herokuapp.com'
 URL2='https://togo-numeric-finance-defi2.streamlit.app/'
 ```
 
-## Lancer le tableau de bord
+## Running the dashboard
 
 ```bash
 pip install -r requirements-runtime.txt
-streamlit run dashboard/app.py          # depuis la racine du dépôt
+streamlit run dashboard/app.py          # from the repository root
 ```
 
-Ou dans un conteneur :
+Or in a container:
 
 ```bash
 docker build -t togo-econum-defi2 .
-docker run -p 8501:8501 togo-econum-defi2      # puis http://localhost:8501
+docker run -p 8501:8501 togo-econum-defi2      # then http://localhost:8501
 ```
 
-## Les 11 pages
+## The 11 pages
 
-| Groupe        | Page                                | Question                                                                                  |
-| ------------- | ----------------------------------- | ----------------------------------------------------------------------------------------- |
-| Principal     | Synthèse nationale                 | Le numérique et l'inclusion financière au Togo : où en est-on ?                        |
-| Analyses      | Usage d'Internet (objectif 1)       | L'usage progresse-t-il, et à quel prix ?                                                 |
-|               | Marché des télécoms (objectif 2) | Qui tient le marché, et investit-il encore ?                                             |
-|               | Offre financière (objectif 3)      | Où sont les établissements financiers ?                                                 |
-|               | Population et offre (objectif 4)    | Combien d'habitants par point, et où le mobile money est-il seul ?                       |
-|               | Carte                               | Que voit-on, commune par commune ?                                                        |
-| Pilotage      | Priorités (objectif 5)             | Par quels territoires commencer ?                                                         |
-|               | Diagnostic                          | Pourquoi ces territoires ?                                                                |
-|               | Recommandations                     | Quelle action engager ?                                                                   |
-|               | Estimations et projections          | Où va le Togo si l'on agit, et si rien ne change ?                                       |
-| Méthodologie | Sources et méthode                 | Les données du défi, le rôle des sources externes, les 27 indicateurs, les conventions |
+| Group       | Page                                | Question                                                                                      |
+| ----------- | ----------------------------------- | --------------------------------------------------------------------------------------------- |
+| Main        | National overview                   | Where do digital access and financial inclusion stand in Togo?                                |
+| Analysis    | Internet use (objective 1)          | Is usage growing, and at what price?                                                          |
+|             | Telecom market (objective 2)        | Who leads the market, and are they still investing?                                           |
+|             | Financial services (objective 3)    | Where are the financial institutions?                                                         |
+|             | Population and services (objective 4) | How many inhabitants per service point, and where is mobile money the only option?          |
+|             | Map                                 | What does each commune look like?                                                             |
+| Action      | Priorities (objective 5)            | Which territories should come first?                                                          |
+|             | Diagnosis                           | Why these territories?                                                                        |
+|             | Recommendations                     | What action should be taken?                                                                  |
+|             | Estimates and projections           | Where is Togo heading if action is taken, and if nothing changes?                             |
+| Methodology | Sources and method                  | The challenge data, the role of external sources, the 27 indicators, the conventions          |
 
-Chaque page d'analyse est découpée en sous-onglets (une vue synthèse, puis une vue par analyse), porte son constat et sa
-limite, et suit les filtres de la barre latérale (région, maille commune ou préfecture, priorité, milieu).
+Each analysis page is divided into sub-tabs (an overview, then one view per analysis), states its main finding and its
+limitation, and follows the sidebar filters (region, commune or prefecture scale, priority, area type).
 
-## La démarche, document par document
+## The approach, document by document
 
-| Document                               | Étape                                                                                       |
-| -------------------------------------- | -------------------------------------------------------------------------------------------- |
-| `01_problem_definition.md`           | le problème, les 5 objectifs, l'ordre de traitement                                         |
-| `02_decision_matrix.*`               | la matrice de décision : indicateurs, règles de classe et seuils, fixés avant tout calcul |
-| `03_data_understanding.md`           | les 6 jeux de données du défi, leurs manques, les sources complémentaires                 |
-| `04_data_Preparation.md`             | la préparation : référentiel territorial, population, points de service, séries          |
-| `05_data_analysis.md`                | l'exploration : offre, population, séries nationales, disparités, contradictions           |
-| `06_data_spatial_analysis.md`        | l'analyse spatiale : cartes, voisinage, distances                                            |
-| `07_indicators.md`                   | les 27 indicateurs des objectifs 1 à 4, avec leurs classes et leurs limites                 |
-| `08_prioritization.md`               | le score de priorité des 39 préfectures, sa robustesse                                     |
-| `09_diagnostic.md`                   | le diagnostic des 10 préfectures prioritaires et des 25 communes signalées                 |
-| `10_recommendations.md`              | 12 recommandations chiffrées, leur ordre, leurs acteurs, le suivi des cibles                |
-| `Togo-Economie-Numerique-Defi2.pptx` | la présentation des résultats, pour le décideur                                           |
+The documents are written in French.
 
-## Organisation du dépôt
+| Document                                          | Step                                                                                             |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| `01_problem_definition.md`                        | the problem, the 5 objectives, the order in which they are addressed                             |
+| `02_decision_matrix.*`                            | the decision matrix: indicators, classification rules and thresholds, set before any calculation |
+| `03_data_understanding.md`                        | the 6 challenge datasets, their gaps, the additional sources                                     |
+| `04_data_Preparation.md`                          | data preparation: territorial reference table, population, service points, time series           |
+| `05_data_analysis.md`                             | exploration: services, population, national series, disparities, contradictions                  |
+| `06_data_spatial_analysis.md`                     | spatial analysis: maps, neighbourhoods, distances                                                |
+| `07_indicators.md`                                | the 27 indicators for objectives 1 to 4, with their classes and limitations                      |
+| `08_prioritization.md`                            | the priority score of the 39 prefectures and its robustness                                      |
+| `09_diagnostic.md`                                | the diagnosis of the 10 priority prefectures and the 25 flagged communes                         |
+| `10_recommendations.md`                           | 12 quantified recommendations, their order, the parties responsible, target monitoring           |
+| `presentation/Togo-Economie-Numerique-Defi2.pptx` | the presentation of the results, for decision-makers                                             |
+
+## Repository layout
 
 ```
-dashboard/          tableau de bord (app.py, pages dans views/, composants, dictionnaire des deux langues)
-prep/               préparation des données (python prep/executer_tout.py) → data/interim/, data/processed/
-analyse/            analyses et figures (p05 à p10, figures_*, cartes_06) → data/analysis/
-data/processed/     tables préparées et contours administratifs (data/processed/geo/)
-data/interim/       tables intermédiaires et journal de la préparation
-data/analysis/      tables et figures des documents 05 à 10 — ce que le tableau de bord lit
-tests/              test de fumée : 11 pages et tous leurs onglets, deux langues
-scripts/            génération de la présentation, contrôle des dépendances, construction de l'archive
+dashboard/          dashboard (app.py, pages in views/, components, dictionary for both languages)
+prep/               data preparation (python prep/executer_tout.py) → data/interim/, data/processed/
+analyse/            analyses and figures (p05 to p10, figures_*, cartes_06) → data/analysis/
+data/raw/           challenge datasets and additional sources (without the World Bank microdata)
+data/processed/     prepared tables and administrative boundaries (data/processed/geo/)
+data/interim/       intermediate tables and preparation log
+data/analysis/      tables and figures for documents 05 to 10 — what the dashboard reads
+presentation/       PowerPoint presentation and submission archives (.zip)
+tests/              smoke test: 11 pages and all their tabs, in both languages
+scripts/            presentation generation, dependency check, archive build
 ```
 
-**Données brutes non incluses** (`data/raw/`, 491 Mo) : les jeux de données du défi et les sources complémentaires sont
-publics, sauf les micro-données d'enquête de la Banque mondiale, obtenues sous conditions et non redistribuables. Leur liste
-(URL, date, empreinte, objectifs servis) est dans `03_data_understanding.md`, section 12. Rejouer la préparation et les
-analyses demande de les retélécharger ; le tableau de bord, lui, n'en a pas besoin.
+**Raw data** (`data/raw/`): the challenge datasets and the additional sources are included in the repository, except for the
+World Bank survey microdata (EHCVM, Findex), which were obtained under conditions and cannot be redistributed. All sources
+are listed (URL, date, checksum, objectives served) in `03_data_understanding.md`, section 12. Rerunning the full
+preparation and the analyses requires requesting the microdata from the World Bank; the dashboard itself does not need any
+raw data.
 
-## Vérifier
+## Testing
 
 ```bash
 pip install -r requirements.txt
-pytest                                  # depuis la racine du dépôt
+pytest                                  # from the repository root
 ```
 
-Les tests affichent chaque page et chaque sous-onglet, en français et en anglais, et échouent si l'un d'eux lève une erreur,
-si un sigle, un nom de source ou un code interne apparaît hors de la page Sources et méthode, ou si une table lue par le
-tableau de bord manque.
+The tests render every page and every sub-tab, in French and in English. They fail if any of them raises an error, if an
+acronym, a source name or an internal code appears outside the Sources and method page, or if a table read by the dashboard
+is missing.
 
-## Licence
+## License
 
-MIT (voir `LICENSE`). Armoiries de la République togolaise : restitution d'Edem Fiadjoe, Wikimedia Commons, CC BY-SA 4.0.
+MIT (see `LICENSE`). Coat of arms of the Togolese Republic: rendering by Edem Fiadjoe, Wikimedia Commons, CC BY-SA 4.0.

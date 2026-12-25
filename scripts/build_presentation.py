@@ -17,7 +17,7 @@ Contraintes techniques héritées du défi 1 : graphiques en matplotlib (l'expor
 rasterisées une fois (`python-pptx` ne lit pas le SVG).
 
 Usage  : `python3 scripts/build_presentation.py`
-Sortie : `Togo-Economie-Numerique-Defi2.pptx`, à la racine du projet.
+Sortie : `presentation/Togo-Economie-Numerique-Defi2.pptx`.
 """
 
 from __future__ import annotations
@@ -61,7 +61,8 @@ for _nom in list(logging.root.manager.loggerDict):
 
 ASSETS = RACINE / "tmp" / "ppt_assets"
 ASSETS.mkdir(parents=True, exist_ok=True)
-SORTIE = RACINE / "Togo-Economie-Numerique-Defi2.pptx"
+SORTIE = RACINE / "presentation" / "Togo-Economie-Numerique-Defi2.pptx"
+SORTIE.parent.mkdir(parents=True, exist_ok=True)
 
 # --------------------------------------------------------------------------------------------------------------------
 # Identité : textes et adresses
