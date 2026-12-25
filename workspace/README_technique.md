@@ -19,7 +19,7 @@ tests, archive et présentation en attente de commit).
 | `data/processed/` (reste), `data/interim/` | oui | oui | non |
 | `prep/`, `analyse/`, `tests/`, `scripts/` | oui | oui | non |
 | Documents 01 à 10, `02_decision_matrix.*` | oui | oui | `07_indicators.md` seul (lu par Sources et méthode) |
-| `Togo-Economie-Numerique-Defi2.pptx` | **non suivi** (à décider) | oui | non |
+| `presentation/Togo-Economie-Numerique-Defi2.pptx` | oui | oui | non |
 | `README.md`, `LICENSE`, `requirements*.txt`, `pyproject.toml`, `Dockerfile`, `.dockerignore` | oui | oui | `requirements-runtime.txt` seul |
 | `.github/workflows/ci-cd.yml` | oui | non | non |
 | `11_plan_visuel_dashboard.md` | oui | **non** | non |
@@ -233,13 +233,13 @@ conversation privée seulement, et désactiver après l'évaluation
 ## 8. Présentation
 
 ```bash
-python3 scripts/build_presentation.py    # écrit Togo-Economie-Numerique-Defi2.pptx à la racine
+python3 scripts/build_presentation.py    # écrit presentation/Togo-Economie-Numerique-Defi2.pptx
 ```
 
 - Aucun chiffre retapé : tout est lu dans `data/analysis/` par `dashboard/donnees.py` ; couleurs de
   `dashboard/theme.py`. Plan dans `tmp/ppt-plan.md`.
 - On corrige le script, jamais le `.pptx`.
-- Le `.pptx` n'est pas suivi par git : le commiter, ou l'ajouter à `.gitignore` comme l'archive.
+- Le `.pptx` est suivi par git, dans `presentation/`.
 - **Après toute régénération, reconstruire l'archive** (section 9), sinon le zip garde l'ancienne version.
 
 ---
@@ -247,7 +247,7 @@ python3 scripts/build_presentation.py    # écrit Togo-Economie-Numerique-Defi2.
 ## 9. Archive de soumission
 
 ```bash
-bash scripts/make_submission.sh          # → Togo-Defi2-EconomieNumerique.zip à la racine (ignoré par git)
+bash scripts/make_submission.sh          # → presentation/Togo-Defi2-EconomieNumerique.zip (suivi par git)
 ```
 
 - Liste blanche dans le script : pour ajouter un fichier, l'ajouter à la commande `zip`.
@@ -256,7 +256,7 @@ bash scripts/make_submission.sh          # → Togo-Defi2-EconomieNumerique.zip 
 - Tester l'archive comme le jury la recevra :
 
 ```bash
-d=$(mktemp -d) && unzip -q Togo-Defi2-EconomieNumerique.zip -d "$d" && (cd "$d" && pytest -q)
+d=$(mktemp -d) && unzip -q presentation/Togo-Defi2-EconomieNumerique.zip -d "$d" && (cd "$d" && pytest -q)
 ```
 
 Restes visibles par le jury dans l'archive, sans effet sur le fonctionnement : les commentaires du `Dockerfile` parlent
